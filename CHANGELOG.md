@@ -13,6 +13,11 @@ An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway 
 
 # Changelog
 
+## v0.4
+
+- **Game carousel.** With both games on the SD card, the menu at start-up now shows the title screen of each game, with its name next to it. When pico-bootLoader's attract mode starts the game, the carousel first moves to the one it picked (*1943* or *1943 Kai*).
+- Includes the changes of v0.3_bl below, which so far were only in pico-bootLoader's SD-card archive.
+
 ## v0.3_bl
 
 This version is built for [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader) only, and is included in its SD-card archive. It has no release of its own: without pico-bootLoader, keep using v0.3.
