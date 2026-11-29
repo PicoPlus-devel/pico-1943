@@ -1,0 +1,8 @@
+# The pictures of the game carousel, one line per set in the order of
+# c1943_sets (c1943/c1943.h): the title screen of each game, from the frames
+# tools/carousel_frames.sh takes. The frame is the 320x240 canvas with Tate
+# mode Off, the upright game at x 48-271.
+#
+# name     frame                        x0  y0   x1   y1  [vertical]
+g1943      1943/frame_00300.ppm         48   0  272  240  vertical
+g1943kai   1943kai/frame_00300.ppm      48   0  272  240  vertical
