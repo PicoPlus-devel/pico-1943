@@ -13,6 +13,11 @@ An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway 
 
 # Changelog
 
+## Next release
+
+- **Adafruit Fruit Jam Touch Deck.** The game now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. *Tate mode* works with the Fruit Jam turned on its side. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-1943#fruit-jam-touch-deck) in the readme.
+- **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
+
 ## v0.4
 
 - **Game carousel.** With both games on the SD card, the menu at start-up now shows the title screen of each game, with its name next to it. When pico-bootLoader's attract mode starts the game, the carousel first moves to the one it picked (*1943* or *1943 Kai*).
@@ -81,6 +86,7 @@ Wiring and assembly are the same as for the NES emulator; see the [pico-infonesP
 |:--|:--|
 | Adafruit Metro RP2350 | [pico1943_AdafruitMetroRP2350_arm.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_AdafruitMetroRP2350_arm.uf2) |
 | Adafruit Fruit Jam | [pico1943_AdafruitFruitJam_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_AdafruitFruitJam_arm_piousb.uf2) |
+| Adafruit Fruit Jam with the Fruit Jam Touch Deck | [pico1943_AdafruitFruitJamTouchDeck_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_AdafruitFruitJamTouchDeck_arm_piousb.uf2) |
 | Adafruit Feather RP2350 with TLV320DAC3100 | [pico1943_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2) |
 | Waveshare RP2350-PiZero | [pico1943_WaveShareRP2350PiZero_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_WaveShareRP2350PiZero_arm_piousb.uf2) |
 
