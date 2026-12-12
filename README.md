@@ -134,21 +134,28 @@ The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) 
 
 ## Controls
 
-1943 has an eight-way joystick and two buttons for each player, and two players play at the same time.
+1943 has an eight-way joystick and two buttons for each player, and two players play at the same time. Button 1 fires and button 2 is the special attack, which costs energy; both together make the plane loop.
+
+On a NES controller, **B** fires and **A** is the special attack. On a controller with four face buttons (SNES, Xbox, PlayStation, Wii Classic), the *Button Layout* setting in the settings menu chooses the buttons, as in pico-infonesPlus. **NES**, the default, uses them as a NES controller: the bottom button fires and the right one is the special attack; the left and top buttons also fire. **SNES** uses them as SNES games do: the left button fires and the bottom one is the special attack; the right and top buttons also fire. All arcade games share the setting.
+
+| Action | NES controller | Button Layout SNES | Button Layout NES | Keyboard |
+| --- | --- | --- | --- | --- |
+| Fire | B | Y, A or X | B, Y or X | Z, V or C |
+| Special attack | A | B | A | X |
+| Loop | B + A | Y + B | B + A | Z + X |
+
+The two layout columns name the buttons as on a SNES controller. On an Xbox pad, SNES Y, B, A and X are X, A, B and Y; on a PlayStation pad they are Square, Cross, Circle and Triangle.
 
 | Controller | 1943 |
 | --- | --- |
 | D-pad | Move the plane |
-| A (or X) | Fire |
-| B (or Y) | Special attack, which costs energy |
-| A and B together | Loop |
 | SELECT | Insert a coin (on release) |
 | START | 1 player start |
 | START on the second controller | 2 player start |
 | START + A | Frame rate display on/off |
 | SELECT + START | Settings menu |
 
-The first controller plays player 1 and the second controller player 2: the second USB controller, or the controller on the second GPIO port. USB game controllers, NES and SNES controllers on the GPIO ports and the Wii Classic controller (player 1) are supported, as in the other emulators of this family. A has a rapid fire setting; B has none, since each press is a special attack. The coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. While START is held, A switches the frame rate display (top left, in the border) on or off instead of firing; the same setting is also in the settings menu.
+The first controller plays player 1 and the second controller player 2: the second USB controller, or the controller on the second GPIO port. USB game controllers, NES and SNES controllers on the GPIO ports and the Wii Classic controller (player 1) are supported, as in the other emulators of this family. The fire button has a rapid fire setting, *Rapid Fire on B*, named after the NES controller's button; the special attack has none, since each press costs energy. The coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. While START is held, A switches the frame rate display (top left, in the border) on or off; the same setting is also in the settings menu.
 
 The DIP switches are at MAME's defaults: difficulty 8 of 16 (normal), 1 coin for 1 credit, 2 credits for a 2 player game, continue allowed, demo sounds on.
 
@@ -183,7 +190,7 @@ Both pictures appear upright once the monitor is turned as described in the tabl
 
 ## Settings menu
 
-**SELECT + START** opens the settings menu during the game. Besides *Tate mode*, it offers the screen mode with or without scanlines (on boards with HSTX output; PicoDVI boards have no scanlines), the FPS overlay, audio on/off, rapid fire on A, the external audio output, the Fruit Jam volume and VU meter, *Overclock* (HSTX boards, see [Supported hardware](#supported-hardware)), *Reset Game*, the controller test, BOOTSEL mode and USB drive mode. With both games on the card it also offers *Quit game*, which returns to the menu that chooses the game. When started from pico-bootLoader, it also offers *Return to boot loader*.
+**SELECT + START** opens the settings menu during the game. Besides *Tate mode*, it offers the screen mode with or without scanlines (on boards with HSTX output; PicoDVI boards have no scanlines), the FPS overlay, audio on/off, the button layout, rapid fire on B, the external audio output, the Fruit Jam volume and VU meter, *Overclock* (HSTX boards, see [Supported hardware](#supported-hardware)), *Reset Game*, the controller test, BOOTSEL mode and USB drive mode. With both games on the card it also offers *Quit game*, which returns to the menu that chooses the game. When started from pico-bootLoader, it also offers *Return to boot loader*.
 
 The settings are stored on the SD card in `/settings_ARC.dat`, a file shared by all arcade games of this family. The game has no save states, and high scores are not kept after a reset or power cycle. The game chosen last is kept in `/roms/arcade/1943/LASTSET.TXT`.
 

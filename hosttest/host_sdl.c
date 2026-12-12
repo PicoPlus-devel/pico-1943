@@ -117,7 +117,7 @@ int hsdl_init(int w, int h, int rotate, int scale, int audio_on, uint32_t frame_
 
     printf("LIVE: video %s, audio %s, window %dx%d\n", SDL_GetCurrentVideoDriver(),
            adev ? SDL_GetCurrentAudioDriver() : "off", TW * scale, TH * scale);
-    printf("LIVE: pad  arrows=joystick  Z,C=fire  X,V=fire/2nd button  A=coin (on release)  S=start\n"
+    printf("LIVE: pad  arrows=joystick  Z,C,V=fire  X=special attack  A=coin (on release)  S=start\n"
            "LIVE:      5=coin  1=start  2=2 player start  A+S=back to the menu\n"
            "LIVE: keys Space=pause  N=step  Tab=fast-forward (hold)  F12=dump frame  Esc=quit\n");
     fflush(stdout);
@@ -195,7 +195,7 @@ static uint32_t keyboard_pad(void)
         SDL_Scancode key;
         uint32_t bit;
     } map[] = {
-        {SDL_SCANCODE_Z, HSDL_A},         {SDL_SCANCODE_X, HSDL_B},       {SDL_SCANCODE_C, HSDL_X},
+        {SDL_SCANCODE_X, HSDL_A},         {SDL_SCANCODE_Z, HSDL_B},       {SDL_SCANCODE_C, HSDL_X},
         {SDL_SCANCODE_V, HSDL_Y},         {SDL_SCANCODE_A, HSDL_SELECT},  {SDL_SCANCODE_S, HSDL_START},
         {SDL_SCANCODE_UP, HSDL_UP},       {SDL_SCANCODE_DOWN, HSDL_DOWN}, {SDL_SCANCODE_LEFT, HSDL_LEFT},
         {SDL_SCANCODE_RIGHT, HSDL_RIGHT}, {SDL_SCANCODE_5, HSDL_COIN},    {SDL_SCANCODE_1, HSDL_START},
