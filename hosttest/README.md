@@ -23,7 +23,7 @@ With SDL2 installed (`libsdl2-dev`), `--live` plays the game in a window with so
 ./hosttest/c1943_host ~/roms/arcade 1943 --live --tall
 ```
 
-The keys are those of a USB keyboard on the board, mapped as on the board: the arrow keys move, Z (or C) is button 1, X (or V) button 2, A inserts a coin when released and S is the start button; 5, 1 and 2 work as in MAME (coin, 1 player start, 2 player start). A + S resets the game. Space pauses, N steps one frame while paused, Tab (held) runs fast, F12 saves the frame on screen and Esc quits.
+The keys are those of a USB keyboard on the board, mapped as on the board: the arrow keys move, Z, C or V is button 1 (fire), X button 2 (special attack), A inserts a coin when released and S is the start button; 5, 1 and 2 work as in MAME (coin, 1 player start, 2 player start). A + S resets the game. Space pauses, N steps one frame while paused, Tab (held) runs fast, F12 saves the frame on screen and Esc quits.
 
 ## Sound compared with ymfm
 
