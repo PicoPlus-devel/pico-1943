@@ -1,6 +1,6 @@
 # pico-1943
 
-**pico-1943** is an emulator of the arcade games **1943: The Battle of Midway** and **1943 Kai: Midway Kaisen** (Capcom, 1987) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. It emulates the original board: the main Z80 CPU with its banked program ROM, the sound Z80 with two Yamaha YM2203 FM sound chips, the two scrolling tile layers, the sprites and the character layer, and the colour PROMs. The i8751 microcontroller that protects the game is replaced by the table of its answers. The emulation is based on the 1943 driver and the Z80 core of [MAME](https://www.mamedev.org/), the YM2203 emulation of MAME's `fm.cpp` and of [ymfm](https://github.com/aaronsgiles/ymfm).
+**pico-1943** is an emulator of the arcade games **1943: The Battle of Midway** and **1943 Kai: Midway Kaisen** (Capcom, 1987) for RP2350-based microcontroller boards, with video and audio over DVI/HDMI. Besides HDMI, LCD screens are supported, starting with the [Fruit Jam Touch Deck](#fruit-jam-touch-deck). It emulates the original board: the main Z80 CPU with its banked program ROM, the sound Z80 with two Yamaha YM2203 FM sound chips, the two scrolling tile layers, the sprites and the character layer, and the colour PROMs. The i8751 microcontroller that protects the game is replaced by the table of its answers. The emulation is based on the 1943 driver and the Z80 core of [MAME](https://www.mamedev.org/), the YM2203 emulation of MAME's `fm.cpp` and of [ymfm](https://github.com/aaronsgiles/ymfm).
 
 It uses the same menu, display, audio and controller framework as this family of emulators:
 
@@ -102,8 +102,11 @@ pico-1943 runs on every RP2350 configuration of this family. RP2040 boards are n
 | 15 | Olimex RP2040-PICO-PC with a Raspberry Pi Pico 2 | HSTX | `pico1943_OlimexPicoPC_arm.uf2` |
 | 17 | Pico Computer 3 | HSTX | `pico1943_PicoComputer3_arm.uf2` |
 | 18 | PCB for the Waveshare RP2350-PiZero | HSTX | `pico1943_WaveShareRP2350PiZeroLiuPCB_arm_piousb.uf2` |
+| 19 | Adafruit Fruit Jam with the Fruit Jam Touch Deck 2.8" | LCD | `pico1943_AdafruitFruitJamTouchDeck_arm_piousb.uf2` |
 
 The [PCB for the Waveshare RP2350-PiZero](https://github.com/PicoPlus-devel/pico-infonesPlus#pcb-with-waveshare-rp2350-pizero) (HW_CONFIG 18), designed by Liu Szuping.
+
+The Adafruit Fruit Jam can also be used with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor (HW_CONFIG 19); see [Fruit Jam Touch Deck](#fruit-jam-touch-deck).
 
 For wiring and assembly instructions, see the setup sections of the [pico-infonesPlus README](https://github.com/PicoPlus-devel/pico-infonesPlus#setup). To flash a board, hold BOOTSEL while connecting it over USB, then copy the `.uf2` file onto the USB drive that appears.
 
@@ -111,27 +114,48 @@ The board runs at 252 MHz. On boards with HSTX video output the second core is f
 
 On boards with HSTX video output, the *Overclock* setting runs the board at 384 MHz (core voltage 1.50 V) instead, which gives the drawing more room in busy scenes. The board restarts to apply it, and the game starts again. On boards with PicoDVI video output the clock is tied to the display and the setting is not offered.
 
-Audio is sent over HDMI. Boards with an I2S DAC (configurations 8, 13, 14, 17 and 18) can use it instead through the *External Audio* setting; on the Fruit Jam, plugging in headphones selects it automatically. Configuration 15 also plays the sound on its PWM audio jack.
+Audio is sent over HDMI. Boards with an I2S DAC (configurations 8, 13, 14, 17 and 18) can use it instead through the *External Audio* setting; on the Fruit Jam, plugging in headphones selects it automatically. Configuration 15 also plays the sound on its PWM audio jack. Configuration 19 has no HDMI output and always plays the sound through the speaker or the headphone jack of the Fruit Jam.
+
+***
+
+## Fruit Jam Touch Deck
+
+<img src="docs/images/TouchDeck.jpg" width="400" alt="The Fruit Jam Touch Deck 2.8-inch display (Rev A) on a Fruit Jam">
+
+The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) is a 320 x 240 display that plugs onto the Fruit Jam and is used instead of a monitor. There is no HDMI output. Flash `pico1943_AdafruitFruitJamTouchDeck_arm_piousb.uf2` instead of the Fruit Jam binary.
+
+- With *Tate mode* off, the picture is shown upright, and its 256 lines are scaled to the 240 lines of the display; a line of the display that falls between two lines of the picture shows a mix of both. *Bottom left* and *Bottom right* show it one pixel of the game to one pixel of the display, for the Fruit Jam turned on its side as described for a monitor; see [Display and tate mode](#display-and-tate-mode).
+- The board runs as the boards with HSTX video output do: at 252 MHz, or at 384 MHz with *Overclock*, with the sound board on the second core; see [Supported hardware](#supported-hardware).
+- The settings menu does not offer the screen mode, the scanline type, *External Audio* or the overscan fix for the menus: the display has no scanlines and no overscan, and the sound always comes from the speaker or the headphone jack of the Fruit Jam.
+- The touch screen and the buttons of the Touch Deck are not used.
+- The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the emulator's log messages, and in USB drive mode also as a drive. Entering and leaving USB drive mode disconnects and reconnects the serial port for about a second, as the drive is added to it and removed again.
 
 ***
 
 ## Controls
 
-1943 has an eight-way joystick and two buttons for each player, and two players play at the same time.
+1943 has an eight-way joystick and two buttons for each player, and two players play at the same time. Button 1 fires and button 2 is the special attack, which costs energy; both together make the plane loop.
+
+On a NES controller, **B** fires and **A** is the special attack. On a controller with four face buttons (SNES, Xbox, PlayStation, Wii Classic), the *Button Layout* setting in the settings menu chooses the buttons, as in pico-infonesPlus. **NES**, the default, uses them as a NES controller: the bottom button fires and the right one is the special attack; the left and top buttons also fire. **SNES** uses them as SNES games do: the left button fires and the bottom one is the special attack; the right and top buttons also fire. All arcade games share the setting.
+
+| Action | NES controller | Button Layout SNES | Button Layout NES | Keyboard |
+| --- | --- | --- | --- | --- |
+| Fire | B | Y, A or X | B, Y or X | Z, V or C |
+| Special attack | A | B | A | X |
+| Loop | B + A | Y + B | B + A | Z + X |
+
+The two layout columns name the buttons as on a SNES controller. On an Xbox pad, SNES Y, B, A and X are X, A, B and Y; on a PlayStation pad they are Square, Cross, Circle and Triangle.
 
 | Controller | 1943 |
 | --- | --- |
 | D-pad | Move the plane |
-| A (or X) | Fire |
-| B (or Y) | Special attack, which costs energy |
-| A and B together | Loop |
 | SELECT | Insert a coin (on release) |
 | START | 1 player start |
 | START on the second controller | 2 player start |
 | START + A | Frame rate display on/off |
 | SELECT + START | Settings menu |
 
-The first controller plays player 1 and the second controller player 2: the second USB controller, or the controller on the second GPIO port. USB game controllers, NES and SNES controllers on the GPIO ports and the Wii Classic controller (player 1) are supported, as in the other emulators of this family. A has a rapid fire setting; B has none, since each press is a special attack. The coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. While START is held, A switches the frame rate display (top left, in the border) on or off instead of firing; the same setting is also in the settings menu.
+The first controller plays player 1 and the second controller player 2: the second USB controller, or the controller on the second GPIO port. USB game controllers, NES and SNES controllers on the GPIO ports and the Wii Classic controller (player 1) are supported, as in the other emulators of this family. The fire button has a rapid fire setting, *Rapid Fire on B*, named after the NES controller's button; the special attack has none, since each press costs energy. The coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. While START is held, A switches the frame rate display (top left, in the border) on or off; the same setting is also in the settings menu.
 
 The DIP switches are at MAME's defaults: difficulty 8 of 16 (normal), 1 coin for 1 credit, 2 credits for a 2 player game, continue allowed, demo sounds on.
 
@@ -166,7 +190,7 @@ Both pictures appear upright once the monitor is turned as described in the tabl
 
 ## Settings menu
 
-**SELECT + START** opens the settings menu during the game. Besides *Tate mode*, it offers the screen mode with or without scanlines (on boards with HSTX output; PicoDVI boards have no scanlines), the FPS overlay, audio on/off, rapid fire on A, the external audio output, the Fruit Jam volume and VU meter, *Overclock* (HSTX boards, see [Supported hardware](#supported-hardware)), *Reset Game*, the controller test, BOOTSEL mode and USB drive mode. With both games on the card it also offers *Quit game*, which returns to the menu that chooses the game. When started from pico-bootLoader, it also offers *Return to boot loader*.
+**SELECT + START** opens the settings menu during the game. Besides *Tate mode*, it offers the screen mode with or without scanlines (on boards with HSTX output; PicoDVI boards have no scanlines), the FPS overlay, audio on/off, the button layout, rapid fire on B, the external audio output, the Fruit Jam volume and VU meter, *Overclock* (HSTX boards, see [Supported hardware](#supported-hardware)), *Reset Game*, the controller test, BOOTSEL mode and USB drive mode. With both games on the card it also offers *Quit game*, which returns to the menu that chooses the game. When started from pico-bootLoader, it also offers *Return to boot loader*.
 
 The settings are stored on the SD card in `/settings_ARC.dat`, a file shared by all arcade games of this family. The game has no save states, and high scores are not kept after a reset or power cycle. The game chosen last is kept in `/roms/arcade/1943/LASTSET.TXT`.
 
