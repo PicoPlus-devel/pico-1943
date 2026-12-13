@@ -1,6 +1,6 @@
 # pico-1943
 
-An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway Kaisen (Capcom, 1987) for RP2350 boards with DVI/HDMI output.
+An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway Kaisen (Capcom, 1987) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
 
 # General Info
 
