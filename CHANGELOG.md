@@ -1,5 +1,7 @@
 # pico-1943
 
+**v0.5** adds support for the Adafruit Fruit Jam Touch Deck and a *Button Layout* setting, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+
 An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway Kaisen (Capcom, 1987) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
 
 # General Info
