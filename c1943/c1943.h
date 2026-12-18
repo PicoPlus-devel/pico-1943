@@ -173,8 +173,13 @@ int c1943_variant_nearest(c1943_set_id_t set, c1943_files_t found);
 
 /* The mask of the set's files present in dir (and dir/<mameset>, and
  * dir/<variant set> for an unzipped merged set), from the zip directories and
- * the CRCs of loose files, without loading anything. */
+ * the names and sizes of loose files, without loading anything. A loose file
+ * with another name is read for its CRC. */
 c1943_files_t c1943_probe(c1943_set_id_t set, const c1943_io_t *io, const char *dir);
+
+/* The same, but with every loose file read for its CRC: whether the files are
+ * good, before the flash store is erased for them. */
+c1943_files_t c1943_verify(c1943_set_id_t set, const c1943_io_t *io, const char *dir);
 
 /* --- The machine's data ---------------------------------------------------
  * What the machine runs from, once converted from the ROMs: the CPUs' ROMs as

@@ -97,8 +97,8 @@ FRENS_ATTRACT_DIRS("/roms/arcade/1943|/roms/arcade/1943KAI");
 #define C1943_FLASH_STORE_TEST 0
 #endif
 
-// The set menu starts the set selected after this long without input.
-#define CHOOSER_TIMEOUT_FRAMES (10 * 60)
+// The carousel never starts a game by itself (0).
+#define CHOOSER_TIMEOUT_FRAMES 0
 
 // Output gains in Q8 (256 = unity). The board's mix peaks at about half of
 // full scale; the I2S DAC drives the amplifier or headphones directly and gets
@@ -810,6 +810,14 @@ static void startSet(int set)
         // another variant than the card
         if (c1943_store_variant((c1943_set_id_t)set) != v)
         {
+            // Copied at this boot and still not there: copying again would only
+            // restart the board over and over, wearing the flash.
+            if (set == copiedSet)
+            {
+                drawFailedScreen(set, "It could not be copied into flash.");
+                state = State::Failed;
+                return;
+            }
             if (sdOk && c1943_store_room())
                 copyAndRestart(set, v);
             drawFailedScreen(set, "It does not fit in flash.");
