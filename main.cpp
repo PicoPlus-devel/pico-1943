@@ -97,8 +97,8 @@ FRENS_ATTRACT_DIRS("/roms/arcade/1943|/roms/arcade/1943KAI");
 #define C1943_FLASH_STORE_TEST 0
 #endif
 
-// The set menu starts the set selected after this long without input.
-#define CHOOSER_TIMEOUT_FRAMES (10 * 60)
+// The carousel never starts a game by itself (0).
+#define CHOOSER_TIMEOUT_FRAMES 0
 
 // Output gains in Q8 (256 = unity). The board's mix peaks at about half of
 // full scale; the I2S DAC drives the amplifier or headphones directly and gets
@@ -191,7 +191,7 @@ static c1943_pads_t pads;
         [MOPT_FONT_COLOR] = 0,                                                          \
         [MOPT_FONT_BACK_COLOR] = 0,                                                     \
         [MOPT_FRUITJAM_VUMETER] = ENABLE_VU_METER,                                      \
-        [MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8 || HW_CONFIG == 19),           \
+        [MOPT_VOLUME_CONTROL] = FRENS_VOLUME_CONTROL,                                   \
         [MOPT_DMG_PALETTE] = 0,            /* Game Boy */                               \
         [MOPT_BORDER_MODE] = 0,            /* Game Boy */                               \
         [MOPT_RAPID_FIRE_ON_A] = 0,                                                     \
@@ -810,6 +810,14 @@ static void startSet(int set)
         // another variant than the card
         if (c1943_store_variant((c1943_set_id_t)set) != v)
         {
+            // Copied at this boot and still not there: copying again would only
+            // restart the board over and over, wearing the flash.
+            if (set == copiedSet)
+            {
+                drawFailedScreen(set, "It could not be copied into flash.");
+                state = State::Failed;
+                return;
+            }
             if (sdOk && c1943_store_room())
                 copyAndRestart(set, v);
             drawFailedScreen(set, "It does not fit in flash.");
@@ -1486,7 +1494,7 @@ static void processPerFrame()
         // committed values, so writing again can never persist a cancelled edit.
         FrensSettings::savesettings();
         scaleMode8_7_ = Frens::applyScreenMode(settings.screenMode);
-        EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+        Frens::setVolume(settings.volumeLevel);
 
         // Without a set there is nothing to return to. Reboot, so a set just
         // copied onto the card in USB drive mode is picked up.
@@ -1643,9 +1651,8 @@ int main()
     if (!g_available_screen_modes[static_cast<int>(settings.screenMode)])
         settings.screenMode = ScreenMode::NOSCANLINE_1_1;
     scaleMode8_7_ = Frens::applyScreenMode(settings.screenMode);
-    // Apply the saved DAC volume now; otherwise it only takes effect after the
-    // settings menu has been opened and closed. No-op without a TLV320.
-    EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+    // The saved volume, on the DAC or the PWM output (initAll() sets it as well).
+    Frens::setVolume(settings.volumeLevel);
 
 #if WII_PIN_SDA >= 0 and WII_PIN_SCL >= 0
     // after initAll(), so after the DAC: see wiipadPoll()

@@ -235,8 +235,8 @@ c1943_files_t c1943_store_copy(c1943_set_id_t set, int v, const c1943_io_t *io, 
         return 0;
     const c1943_set_info_t *s = &c1943_sets[set];
     const c1943_files_t want = c1943_variant_files(set, v);
-    /* first: is the set there at all */
-    const c1943_files_t found = c1943_probe(set, io, dir) & want;
+    /* first: is the set there at all, and undamaged (nothing is erased yet) */
+    const c1943_files_t found = c1943_verify(set, io, dir) & want;
     if (found != want)
         return found;
 
