@@ -1,8 +1,8 @@
 # pico-1943
 
-**v0.5** adds support for the Adafruit Fruit Jam Touch Deck and a *Button Layout* setting, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+**v0.5.1** adds support for the PicoPocket and PicoPocket Royale handhelds.
 
-An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway Kaisen (Capcom, 1987) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
+An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway Kaisen (Capcom, 1987) for RP2350 boards with DVI/HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
 # General Info
 
@@ -15,6 +15,10 @@ An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway 
 
 # Changelog
 
+## v0.5.1
+
+- **PicoPocket and PicoPocket Royale.** The games now run on these handhelds with a Raspberry Pi Pico 2, with their own display, buttons and speaker, standalone or started from pico-bootLoader. A game is copied into the handheld's flash the first time it starts. See [PicoPocket and PicoPocket Royale](https://github.com/PicoPlus-devel/pico-1943#picopocket-and-picopocket-royale) in the readme.
+
 ## v0.5
 
 - **Faster startup.** Unzipped ROM files on the SD card, as updateAll installs them, are no longer read in full at startup, so the list of games appears sooner.
@@ -24,11 +28,6 @@ An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway 
 - **Button layout.** A NES controller now fires with B and uses A for the special attack. Controllers with four face buttons follow the new *Button Layout* setting, as in pico-infonesPlus. NES, the default, fires with the bottom button and uses the right one for the special attack. SNES fires with Y and uses B for the special attack. Rapid fire follows the fire button and is now called *Rapid Fire on B*.
 - **Volume.** *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level.
 - **Game list.** The game played last no longer starts by itself after ten seconds: the list waits until you choose a game.
-
-## v0.4
-
-- **Game carousel.** With both games on the SD card, the menu at start-up now shows the title screen of each game, with its name next to it. When pico-bootLoader's attract mode starts the game, the carousel first moves to the one it picked (*1943* or *1943 Kai*).
-- Includes the changes of v0.3_bl (see [HISTORY.md](https://github.com/PicoPlus-devel/pico-1943/blob/main/HISTORY.md)), which so far were only in pico-bootLoader's SD-card archive.
 
 ## previous changes
 
@@ -50,6 +49,7 @@ Wiring and assembly are the same as for the NES emulator; see the [pico-infonesP
 | Adafruit Metro RP2350 | [pico1943_AdafruitMetroRP2350_arm.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_AdafruitMetroRP2350_arm.uf2) |
 | Adafruit Fruit Jam | [pico1943_AdafruitFruitJam_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_AdafruitFruitJam_arm_piousb.uf2) |
 | Adafruit Fruit Jam with the Fruit Jam Touch Deck | [pico1943_AdafruitFruitJamTouchDeck_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_AdafruitFruitJamTouchDeck_arm_piousb.uf2) |
+| PicoPocket and PicoPocket Royale with a Pico 2 | [pico1943_PicoPocket_arm.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_PicoPocket_arm.uf2) |
 | Adafruit Feather RP2350 with TLV320DAC3100 | [pico1943_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2) |
 | Waveshare RP2350-PiZero | [pico1943_WaveShareRP2350PiZero_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-1943/releases/latest/download/pico1943_WaveShareRP2350PiZero_arm_piousb.uf2) |
 
