@@ -99,11 +99,13 @@ set(C1943_CORE_SRC
 add_executable(${projectname}
     main.cpp
     splash.cpp
+    splash_gfx.cpp
     ${C1943_CORE_SRC}
     DefaultSS444.c
     DefaultSS555.c
     carousel_art.c
     pico_shared/carousel.cpp
+    pico_shared/arcade_ui.cpp
 )
 
 # Only inflate and crc32 are used; everything else in miniz is compiled out.
@@ -343,6 +345,7 @@ target_include_directories(${projectname} PRIVATE
 
 add_subdirectory(pico_lib/dvi)
 add_subdirectory(pico_lib/util)
+set(FRENS_GFX_MENU 1) # the graphical menu, see pico_shared/menu_gfx.h
 add_subdirectory(pico_shared)
 add_subdirectory(tusb_xinput xinput_host)
 
