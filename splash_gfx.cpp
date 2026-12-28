@@ -21,6 +21,7 @@ void splashPage(MenuGfx::Splash &page)
         {nullptr, "@adafruit"},
     };
     page.picture = &splashPicture;
+    page.clip = &splashPictureClip;
     page.title = "Pico-1943";
     page.subtitle = "1943 and 1943 Kai";
     page.credits = credits;

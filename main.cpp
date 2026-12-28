@@ -222,7 +222,7 @@ static c1943_pads_t pads;
         [MOPT_DATE_TIME] = 0,     /* ROM browser only */                                \
         [MOPT_TEAR_FREE] = 0,                                                           \
         [MOPT_REBOOT] = 0,        /* shown regardless */                                \
-        [MOPT_BOX_ART] = 0,       /* ROM browser only */                                \
+        [MOPT_BOX_ART] = !(runs), /* pictures in the list of games */                   \
         [MOPT_MENU_TUNE] = 1,     /* no ROM browser that offers it */                   \
     }
 
