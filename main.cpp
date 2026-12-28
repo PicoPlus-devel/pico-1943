@@ -559,6 +559,35 @@ static void ffFree(void *ctx, void *p)
 
 static const c1943_io_t romIo = {nullptr, ffListDir, ffOpen, ffSize, ffReadAt, ffClose, ffAlloc, ffFree};
 
+// The screen while a set loads from the SD card: its title, its version and a
+// bar. It returns the romIo of that load, which fills the bar file by file.
+struct Loading
+{
+    uint32_t done, total;
+};
+
+static void ffLoaded(void *ctx, uint32_t size)
+{
+    Loading *l = (Loading *)ctx;
+    l->done += size;
+    ArcadeUi::loadingBar(l->done, l->total);
+}
+
+static c1943_io_t drawLoadingScreen(int set, int v, Loading &l)
+{
+    const c1943_files_t files = c1943_variant_files((c1943_set_id_t)set, v);
+    l = {0, 0};
+    for (int i = 0; i < c1943_sets[set].nfiles; i++)
+        if (files & ((c1943_files_t)1 << i))
+            l.total += c1943_sets[set].files[i].size;
+    setTallCanvas(false); // the pages and the game list are drawn on the 320x240 canvas
+    ArcadeUi::loading(c1943_sets[set].title, c1943_sets[set].variant_name[v]);
+    c1943_io_t io = romIo;
+    io.ctx = &l;
+    io.loaded = ffLoaded;
+    return io;
+}
+
 // ---------------------------------------------------------------------------
 // Memory: the arena (SRAM) and PSRAM
 // ---------------------------------------------------------------------------
@@ -801,7 +830,9 @@ static void startSet(int set)
     {
         waitSound();
         freePsramParts();
-        const c1943_files_t got = c1943_load((c1943_set_id_t)set, v, &romIo, dir, psramAlloc, psramFree, parts);
+        Loading progress;
+        const c1943_io_t io = drawLoadingScreen(set, v, progress);
+        const c1943_files_t got = c1943_load((c1943_set_id_t)set, v, &io, dir, psramAlloc, psramFree, parts);
         if (got != c1943_variant_files((c1943_set_id_t)set, v))
         {
             drawFailedScreen(set, "Its files could not be read.");
