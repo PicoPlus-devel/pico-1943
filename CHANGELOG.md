@@ -17,7 +17,7 @@ An emulator of the arcade games 1943: The Battle of Midway and 1943 Kai: Midway 
 
 ## v0.6
 
-<img src="https://github.com/PicoPlus-devel/pico-1943/raw/main/docs/screenshots/menu.png" alt="The splash screen, the game list, the settings over a running game and the list in the Light theme">
+<img src="https://github.com/PicoPlus-devel/pico-1943/raw/main/docs/screenshots/menu.png" alt="The splash screen, the game list, the settings over a running game and the list with another game selected">
 
 - **Game list.** The list of games has a new look, with larger titles, a frame around the selected game and the number of games. A or Start starts a game, and Select now opens the settings, as in the other emulators. During a game, Select+Start still opens them. The screen shows the buttons with the names on your controller, such as O on a DualShock 4.
 - **Settings.** The settings open in a panel, and the game stays visible behind it. The controller test and USB drive mode have a new look as well, and *System info* shows the version, the board and the free space. Changes are saved when the settings are closed.

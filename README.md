@@ -20,7 +20,31 @@ It uses the same menu, display, audio and controller framework as this family of
 
 ***
 
+## Getting started
+
+1. **Flash the emulator.** Download the `.uf2` for your board from the [Releases](https://github.com/PicoPlus-devel/pico-1943/releases) page; the possible configurations are listed under [Supported hardware](#supported-hardware), with the file name for each board and a link to the wiring instructions. Hold BOOTSEL, connect the board over USB, and copy the `.uf2` onto the `RP2350` drive that appears.
+2. **Prepare the SD card.** Format a microSD card as FAT32 (recommended) or exFAT. The board creates the folders `/roms/arcade/1943` and `/roms/arcade/1943KAI` the first time it starts with the card inserted, and shows which files are missing.
+3. **Copy the ROM sets.** Copy MAME's `1943.zip` into `/roms/arcade/1943` and `1943kai.zip` into `/roms/arcade/1943KAI`, with a card reader, or through *USB drive mode* in the settings menu, which **SELECT** opens from the screen that reports the missing files. One of the two games is enough. The ROM sets are not part of this project, and holding the rights to them is the user's responsibility; [Game data](#game-data) describes which versions are accepted and how the files are recognised, and how `updateAll`, included in every release, installs the sets from a Windows computer.
+4. **Play.** Insert the card and power on the board. With both games on the card, a carousel offers them: **UP** and **DOWN** select one, and **A** or **START** starts it. With one, that game starts. Press **SELECT** to insert a coin and **START** to play.
+
+***
+
 ## Screenshots
+
+The [graphical menu](#graphical-menu) of the program:
+
+<table>
+  <tr>
+    <td><img width="250" alt="The splash screen, with an arcade cabinet and the credits" src="docs/screenshots/menu-splash.png" /></td>
+    <td><img width="250" alt="The game list, with the title screens of the games" src="docs/screenshots/menu-list.png" /></td>
+    <td><img width="250" alt="The settings menu over a running game" src="docs/screenshots/menu-settings.png" /></td>
+  </tr>
+  <tr>
+    <td align="center">Splash screen</td>
+    <td align="center">Game list</td>
+    <td align="center">Settings over the running game</td>
+  </tr>
+</table>
 
 The games as the emulator draws them on a board with HSTX video output, with *Tate mode* off. For the two tate orientations, see [Display and tate mode](#display-and-tate-mode).
 
@@ -214,7 +238,7 @@ The settings are stored on the SD card in `/settings_ARC.dat`, a file shared by 
 
 ### Graphical menu
 
-<img src="docs/screenshots/menu.png" alt="The splash screen, the game list, the settings over a running game and the list in the Light theme">
+<img src="docs/screenshots/menu.png" alt="The splash screen, the game list, the settings over a running game and the list with another game selected">
 
 - The game list, the settings and the messages have the same look, with the colors selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*. The settings open in a panel; during a game, the game remains visible around and through it.
 - Changed settings are saved when the settings are closed, also when that is done with an entry such as *Reset Game*. **UNDO** takes back the changes made since the settings were opened, and **DEFAULT** restores the default values; SELECT goes to these two buttons. A change that restarts the board asks for confirmation first.
