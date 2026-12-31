@@ -276,7 +276,11 @@ static c1943_files_t load_zip(const job_t *j, const c1943_io_t *io, const char *
         }
         uint8_t *dst = j->dest(j->arg, idx);
         if (dst && zip_extract(io, fh, lfh_ofs, method, comp_size, dst, size, crc))
+        {
             found |= BIT(idx);
+            if (io->loaded)
+                io->loaded(io->ctx, size);
+        }
     }
 
     io->close(io->ctx, fh);
@@ -313,7 +317,11 @@ static c1943_files_t load_loose(const job_t *j, const c1943_io_t *io, const char
             /* read again, now that its place is known */
             uint8_t *dst = j->dest(j->arg, idx);
             if (dst && io->read_at(io->ctx, fh, 0, dst, size) == (int)size && crc32_of(dst, size) == crc)
+            {
                 found |= BIT(idx);
+                if (io->loaded)
+                    io->loaded(io->ctx, size);
+            }
         }
     }
     tmp_free(io, buf);

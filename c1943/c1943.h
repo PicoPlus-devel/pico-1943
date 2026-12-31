@@ -105,6 +105,8 @@ typedef struct
      * 8 KB), 19 KB at most. NULL for malloc and free. */
     void *(*alloc)(void *ctx, uint32_t size);
     void (*free)(void *ctx, void *p);
+    /* Told of each file loaded, by its size: for a progress bar. NULL: nobody. */
+    void (*loaded)(void *ctx, uint32_t size);
 } c1943_io_t;
 
 /* --- The ROM sets ----------------------------------------------------------- */
